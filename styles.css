@@ -1,0 +1,135 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f4f8; /* Fundo claro */
+    color: #333;
+}
+
+.container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+/* Painel de Informações (Placar e Tempo) */
+.painel-info {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.info span {
+    display: block;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+#placar { color: #28a745; }
+#cronometro { color: #dc3545; }
+
+/* Tabuleiro do Jogo */
+.painel-jogo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto 20px;
+    padding: 10px;
+    border: 3px solid #6c757d;
+    border-radius: 8px;
+    background-color: #adb5bd;
+}
+
+/* As "Casas" do Tabuleiro */
+.casa {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* O Alvo (A "bolinha" que aparece) */
+.casa.alvo::after {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    background-color: #ffc107; /* Amarelo chamativo */
+    border-radius: 50%;
+    transform: scale(0); /* Escondido por padrão */
+    animation: aparecer 0.3s forwards; /* Animação para aparecer */
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.8);
+}
+
+@keyframes aparecer {
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Botão de Iniciar/Reiniciar */
+button {
+    padding: 10px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* Tela de Game Over */
+.game-over-tela {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 62, 80, 0.95);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none; /* Desabilita cliques quando invisível */
+    transition: opacity 0.5s;
+}
+
+.game-over-tela.ativo {
+    opacity: 1;
+    pointer-events: all; /* Habilita cliques quando visível */
+}
+
+#pontuacao-final {
+    font-size: 3em;
+    color: #ffc107;
+    margin: 10px 0 30px;
+}

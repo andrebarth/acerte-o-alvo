@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerte o Alvo Rápido</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Acerte o Alvo Rápido!</h1>
+        
+        <div class="painel-info">
+            <div class="info">
+                <span>Pontos:</span>
+                <span id="placar">0</span>
+            </div>
+            <div class="info">
+                <span>Tempo:</span>
+                <span id="cronometro">30s</span>
+            </div>
+        </div>
+        
+        <div class="painel-jogo" id="painel-jogo">
+            <div class="casa" data-id="0"></div>
+            <div class="casa" data-id="1"></div>
+            <div class="casa" data-id="2"></div>
+            <div class="casa" data-id="3"></div>
+            <div class="casa" data-id="4"></div>
+            <div class="casa" data-id="5"></div>
+            <div class="casa" data-id="6"></div>
+            <div class="casa" data-id="7"></div>
+            <div class="casa" data-id="8"></div>
+        </div>
+
+        <button id="iniciar-btn">Iniciar Jogo</button>
+
+        <div class="game-over-tela" id="game-over-tela">
+            <h2>FIM DE JOGO!</h2>
+            <p>Sua Pontuação Final:</p>
+            <p id="pontuacao-final">0</p>
+            <button id="jogar-novamente-btn">Jogar Novamente</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
